@@ -22,6 +22,7 @@ namespace DataStructuresAndAlgorithms_InCsharpWF
         private ImethodAlgorithms algorithm;
         private BinaryTree tree;
         private Graph<object> graph;
+        private DataStructuresAndAlgorithms_InCSharp.Interfaces.ImethodDictionaries dictionaries;
         public Form1()
         {
             InitializeComponent();
@@ -51,6 +52,7 @@ namespace DataStructuresAndAlgorithms_InCsharpWF
             pnlTree.Visible = false;
             pnlGraph.Visible = false;
             pnlAlgorithmsOfSorting.Visible = false;
+            pnlDictionaries.Visible = false;
             lists = new SimpleList<object>();
         }
 
@@ -196,6 +198,7 @@ namespace DataStructuresAndAlgorithms_InCsharpWF
             pnlTree.Visible = false;
             pnlGraph.Visible = false;
             pnlAlgorithmsOfSorting.Visible = false;
+            pnlDictionaries.Visible = false;
             gbxMenuStatickStack.Visible = false;
             gbxMenuStackAll.Visible = false;
         }
@@ -252,6 +255,7 @@ namespace DataStructuresAndAlgorithms_InCsharpWF
             gbxPriorityQue.Visible = false;
             gbxCircularQ.Visible = false;
             gbxCircularQLenght.Visible = false;
+            pnlDictionaries.Visible = false;
             lsbQueues.Items.Clear();
             queues = new RegularQueue<object>();
         }
@@ -350,7 +354,12 @@ namespace DataStructuresAndAlgorithms_InCsharpWF
             pnlTree.Visible = true;
             pnlAlgorithmsOfSorting.Visible = false;
             pnlGraph.Visible = false;
+            pnlDictionaries.Visible = false;
             tree = new BinaryTree();
+            // refresh tree view and lists
+            ToursOfTree();
+            treeView.Nodes.Clear();
+            VisualizarArbol(tree.Root, null, treeView.Nodes);
 
         }
 
@@ -488,7 +497,82 @@ namespace DataStructuresAndAlgorithms_InCsharpWF
             pnlTree.Visible = false;
             pnlGraph.Visible = true;
             pnlAlgorithmsOfSorting.Visible = false;
+            pnlDictionaries.Visible = false;
             graph = new Graph<object>();
+        }
+
+        private void simpleDictionaryToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // hide other panels and show dictionaries
+            pnlLists.Visible = false;
+            pnlStacks.Visible = false;
+            pnlQueues.Visible = false;
+            pnlTree.Visible = false;
+            pnlGraph.Visible = false;
+            pnlAlgorithmsOfSorting.Visible = false;
+            pnlDictionaries.Visible = true;
+            dictionaries = new DataStructuresAndAlgorithms_InCSharp.Classes.DataStructures.Dictionaries.SimpleDictionary();
+            var lsb = this.Controls.Find("lsbDictionaries", true).FirstOrDefault() as ListBox;
+            lsb?.Items.Clear();
+            ShowDictionaries();
+        }
+
+        private void hashTableToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            pnlLists.Visible = false;
+            pnlStacks.Visible = false;
+            pnlQueues.Visible = false;
+            pnlTree.Visible = false;
+            pnlGraph.Visible = false;
+            pnlAlgorithmsOfSorting.Visible = false;
+            pnlDictionaries.Visible = true;
+            dictionaries = new DataStructuresAndAlgorithms_InCSharp.Classes.DataStructures.Dictionaries.HashTable();
+            var lsb = this.Controls.Find("lsbDictionaries", true).FirstOrDefault() as ListBox;
+            lsb?.Items.Clear();
+            ShowDictionaries();
+        }
+
+        private void btnDictAdd_Click(object sender, EventArgs e)
+        {
+            var txtKey = this.Controls.Find("txtDictKey", true).FirstOrDefault() as TextBox;
+            var txtValue = this.Controls.Find("txtDictValue", true).FirstOrDefault() as TextBox;
+            var lsb = this.Controls.Find("lsbDictionaries", true).FirstOrDefault() as ListBox;
+            if (txtKey == null || txtValue == null || lsb == null || dictionaries == null) return;
+
+            if (string.IsNullOrWhiteSpace(txtKey.Text))
+            {
+                MessageBox.Show("Key required", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            dictionaries.Add(txtKey.Text, txtValue.Text);
+            ShowDictionaries();
+            txtKey.Clear(); txtValue.Clear();
+        }
+
+        private void btnDictRemove_Click(object sender, EventArgs e)
+        {
+            var txtKey = this.Controls.Find("txtDictKey", true).FirstOrDefault() as TextBox;
+            var lsb = this.Controls.Find("lsbDictionaries", true).FirstOrDefault() as ListBox;
+            if (txtKey == null || lsb == null || dictionaries == null) return;
+
+            if (string.IsNullOrWhiteSpace(txtKey.Text))
+            {
+                MessageBox.Show("Key required to remove", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            dictionaries.Remove(txtKey.Text);
+            ShowDictionaries();
+            txtKey.Clear();
+        }
+
+        private void ShowDictionaries()
+        {
+            var lsb = this.Controls.Find("lsbDictionaries", true).FirstOrDefault() as ListBox;
+            if (lsb == null || dictionaries == null) return;
+            lsb.Items.Clear();
+            foreach (var s in dictionaries.Show()) lsb.Items.Add(s);
         }
 
         private void ActualizarListBox()
@@ -703,87 +787,137 @@ namespace DataStructuresAndAlgorithms_InCsharpWF
             pnlQueues.Visible = false;
             pnlStacks.Visible = false;
             pnlTree.Visible = false;
+            pnlDictionaries.Visible = false;
             pnlAlgorithmsOfSorting.Visible = true;
         }
 
         private void binaryTreeSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new BinaryTreeSort();
+            string elemnt = sender.ToString();
+            MessageBox.Show(elemnt);
+            switch (elemnt)
+            {
+                case "Binary Tree Sort":
+                    algorithm = new BinaryTreeSort();
+                    break;
+                case "Bubble Sort":
+                    algorithm = new BubbleSort();
+                    break;
+                case "Cocktail Sort":
+                    algorithm = new CocktailSort();
+                    break;
+                case "Comb Sort":
+                    algorithm = new Combsort();
+                    break;
+                case "Counting Sort":
+                    algorithm = new Countingsort();
+                    break;
+                case "Gnome Sort":
+                    algorithm = new Gnomesort();
+                    break;
+                case "Heap Sort":
+                    algorithm = new Heapsort();
+                    break;
+                case "Insertion Sort":
+                    algorithm = new Insertionsort();
+                    break;
+                case "Merge Sort":
+                    algorithm = new Mergesort();
+                    break;
+                case "Pigeonhole":
+                    algorithm = new Pigeonhole();
+                    break;
+                case "Quick Sort":
+                    algorithm = new QuickSort();
+                    break;
+                case "Radix Sort":
+                    algorithm = new Radixsort();
+                    break;
+                case "Selection Sort":
+                    algorithm = new Selectionsort();
+                    break;
+                case "Shell Sort":
+                    algorithm = new Shellsort();
+                    break;
+                case "Smooth Sort":
+                    algorithm = new SmoothSort();
+                    break;
+                case "Bucket Sort":
+                    algorithm = new BucketSort();
+                    break;
+            }
         }
 
         private void bubbleSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new BubbleSort();
+            //algorithm = new BubbleSort();
         }
 
         private void cocktailSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new CocktailSort();
+            //algorithm = new CocktailSort();
         }
 
         private void combSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new Combsort();
+            //algorithm = new Combsort();
         }
 
         private void countingSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new Countingsort();
+            //algorithm = new Countingsort();
         }
 
         private void gnomeSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new Gnomesort();
+            //algorithm = new Gnomesort();
         }
 
         private void heapSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new Heapsort();
+            //algorithm = new Heapsort();
         }
 
         private void insertionSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new Insertionsort();
+            //algorithm = new Insertionsort();
         }
 
         private void mergeSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new Mergesort();
+            //algorithm = new Mergesort();
         }
 
         private void pigeoholeToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new Pigeonhole();
+            //algorithm = new Pigeonhole();
         }
 
         private void quickSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new QuickSort();
+            //algorithm = new QuickSort();
         }
 
         private void radixSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new Radixsort();
+            //algorithm = new Radixsort();
         }
 
         private void selectionSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new Selectionsort();
+            //algorithm = new Selectionsort();
         }
 
         private void shellSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new Shellsort();
+            //algorithm = new Shellsort();
         }
 
         private void smoothSortToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            algorithm = new SmoothSort();
+            //algorithm = new SmoothSort();
         }
 
-        private void bucketSortToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            algorithm = new BucketSort();
-        }
+
     }
 }

@@ -140,6 +140,13 @@
             label8 = new Label();
             lsbGraph = new ListBox();
             pnlAlgorithmsOfSorting = new Panel();
+            // dictionary panel
+            pnlDictionaries = new Panel();
+            txtDictKey = new TextBox();
+            txtDictValue = new TextBox();
+            btnDictAdd = new Button();
+            btnDictRemove = new Button();
+            lsbDictionaries = new ListBox();
             label18 = new Label();
             txtMaximumRangeAlgorithms = new TextBox();
             label17 = new Label();
@@ -162,8 +169,67 @@
             gbxPriorityQue.SuspendLayout();
             pnlGraph.SuspendLayout();
             pnlAlgorithmsOfSorting.SuspendLayout();
+            // pnlDictionaries suspend
+            // (no additional layout needed)
             SuspendLayout();
             // 
+            // pnlDictionaries
+            // 
+            pnlDictionaries.Location = new Point(0, 31);
+            pnlDictionaries.Name = "pnlDictionaries";
+            pnlDictionaries.Size = new Size(1127, 498);
+            pnlDictionaries.TabIndex = 19;
+            pnlDictionaries.Visible = false;
+            pnlDictionaries.Controls.Add(txtDictKey);
+            pnlDictionaries.Controls.Add(txtDictValue);
+            pnlDictionaries.Controls.Add(btnDictAdd);
+            pnlDictionaries.Controls.Add(btnDictRemove);
+            pnlDictionaries.Controls.Add(lsbDictionaries);
+            // labels for dictionary fields
+            var lblDictKey = new Label();
+            lblDictKey.Location = new Point(86, 65);
+            lblDictKey.Name = "lblDictKey";
+            lblDictKey.Size = new Size(100, 20);
+            lblDictKey.Text = "Key";
+            pnlDictionaries.Controls.Add(lblDictKey);
+
+            var lblDictValue = new Label();
+            lblDictValue.Location = new Point(86, 105);
+            lblDictValue.Name = "lblDictValue";
+            lblDictValue.Size = new Size(100, 20);
+            lblDictValue.Text = "Value";
+            pnlDictionaries.Controls.Add(lblDictValue);
+            // txtDictKey
+            txtDictKey.Location = new Point(86, 88);
+            txtDictKey.Name = "txtDictKey";
+            txtDictKey.Size = new Size(253, 27);
+            // txtDictValue
+            txtDictValue.Location = new Point(86, 128);
+            txtDictValue.Name = "txtDictValue";
+            txtDictValue.Size = new Size(253, 27);
+            // btnDictAdd
+            btnDictAdd.Location = new Point(86, 170);
+            btnDictAdd.Name = "btnDictAdd";
+            btnDictAdd.Size = new Size(159, 40);
+            btnDictAdd.Text = "Add";
+            btnDictAdd.UseVisualStyleBackColor = true;
+            btnDictAdd.Click += btnDictAdd_Click;
+            // btnDictRemove
+            btnDictRemove.Location = new Point(86, 220);
+            btnDictRemove.Name = "btnDictRemove";
+            btnDictRemove.Size = new Size(159, 40);
+            btnDictRemove.Text = "Remove";
+            btnDictRemove.UseVisualStyleBackColor = true;
+            btnDictRemove.Click += btnDictRemove_Click;
+            // lsbDictionaries
+            lsbDictionaries.Font = new Font("Segoe UI", 12F);
+            lsbDictionaries.FormattingEnabled = true;
+            lsbDictionaries.ItemHeight = 28;
+            lsbDictionaries.Location = new Point(553, 72);
+            lsbDictionaries.Margin = new Padding(3, 4, 3, 4);
+            lsbDictionaries.Name = "lsbDictionaries";
+            lsbDictionaries.Size = new Size(470, 368);
+            lsbDictionaries.TabIndex = 65;
             // lblBeggininMessage
             // 
             lblBeggininMessage.AutoSize = true;
@@ -178,6 +244,23 @@
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
             menuStrip1.Items.AddRange(new ToolStripItem[] { listsToolStripMenuItem, stacksToolStripMenuItem, queuesToolStripMenuItem, treesToolStripMenuItem, graphsToolStripMenuItem, sortingAlgorithmsToolStripMenuItem });
+            // add dictionaries menu
+            var dictionariesToolStripMenuItem = new ToolStripMenuItem();
+            dictionariesToolStripMenuItem.Name = "dictionariesToolStripMenuItem";
+            dictionariesToolStripMenuItem.Size = new Size(96, 24);
+            dictionariesToolStripMenuItem.Text = "Dictionaries";
+            var simpleDictionaryToolStripMenuItem = new ToolStripMenuItem();
+            simpleDictionaryToolStripMenuItem.Name = "simpleDictionaryToolStripMenuItem";
+            simpleDictionaryToolStripMenuItem.Size = new Size(200, 26);
+            simpleDictionaryToolStripMenuItem.Text = "Simple Dictionary";
+            simpleDictionaryToolStripMenuItem.Click += simpleDictionaryToolStripMenuItem_Click;
+            var hashTableToolStripMenuItem = new ToolStripMenuItem();
+            hashTableToolStripMenuItem.Name = "hashTableToolStripMenuItem";
+            hashTableToolStripMenuItem.Size = new Size(200, 26);
+            hashTableToolStripMenuItem.Text = "Hash Table";
+            hashTableToolStripMenuItem.Click += hashTableToolStripMenuItem_Click;
+            dictionariesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { simpleDictionaryToolStripMenuItem, hashTableToolStripMenuItem });
+            menuStrip1.Items.Add(dictionariesToolStripMenuItem);
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(1127, 28);
@@ -311,105 +394,104 @@
             bubbleSortToolStripMenuItem.Name = "bubbleSortToolStripMenuItem";
             bubbleSortToolStripMenuItem.Size = new Size(196, 26);
             bubbleSortToolStripMenuItem.Text = "Bubble Sort";
-            bubbleSortToolStripMenuItem.Click += bubbleSortToolStripMenuItem_Click;
+            bubbleSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // bucketSortToolStripMenuItem
             // 
             bucketSortToolStripMenuItem.Name = "bucketSortToolStripMenuItem";
             bucketSortToolStripMenuItem.Size = new Size(196, 26);
             bucketSortToolStripMenuItem.Text = "Bucket Sort";
-            bucketSortToolStripMenuItem.Click += bucketSortToolStripMenuItem_Click;
             // 
             // cocktailSortToolStripMenuItem
             // 
             cocktailSortToolStripMenuItem.Name = "cocktailSortToolStripMenuItem";
             cocktailSortToolStripMenuItem.Size = new Size(196, 26);
             cocktailSortToolStripMenuItem.Text = "Cocktail Sort";
-            cocktailSortToolStripMenuItem.Click += cocktailSortToolStripMenuItem_Click;
+            cocktailSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // combSortToolStripMenuItem
             // 
             combSortToolStripMenuItem.Name = "combSortToolStripMenuItem";
             combSortToolStripMenuItem.Size = new Size(196, 26);
             combSortToolStripMenuItem.Text = "Comb Sort";
-            combSortToolStripMenuItem.Click += combSortToolStripMenuItem_Click;
+            combSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // countingSortToolStripMenuItem
             // 
             countingSortToolStripMenuItem.Name = "countingSortToolStripMenuItem";
             countingSortToolStripMenuItem.Size = new Size(196, 26);
             countingSortToolStripMenuItem.Text = "Counting Sort";
-            countingSortToolStripMenuItem.Click += countingSortToolStripMenuItem_Click;
+            countingSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // gnomeSortToolStripMenuItem
             // 
             gnomeSortToolStripMenuItem.Name = "gnomeSortToolStripMenuItem";
             gnomeSortToolStripMenuItem.Size = new Size(196, 26);
             gnomeSortToolStripMenuItem.Text = "Gnome Sort";
-            gnomeSortToolStripMenuItem.Click += gnomeSortToolStripMenuItem_Click;
+            gnomeSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // heapSortToolStripMenuItem
             // 
             heapSortToolStripMenuItem.Name = "heapSortToolStripMenuItem";
             heapSortToolStripMenuItem.Size = new Size(196, 26);
             heapSortToolStripMenuItem.Text = "Heap Sort";
-            heapSortToolStripMenuItem.Click += heapSortToolStripMenuItem_Click;
+            heapSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // insertionSortToolStripMenuItem
             // 
             insertionSortToolStripMenuItem.Name = "insertionSortToolStripMenuItem";
             insertionSortToolStripMenuItem.Size = new Size(196, 26);
             insertionSortToolStripMenuItem.Text = "Insertion Sort";
-            insertionSortToolStripMenuItem.Click += insertionSortToolStripMenuItem_Click;
+            insertionSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // mergeSortToolStripMenuItem
             // 
             mergeSortToolStripMenuItem.Name = "mergeSortToolStripMenuItem";
             mergeSortToolStripMenuItem.Size = new Size(196, 26);
             mergeSortToolStripMenuItem.Text = "Merge Sort";
-            mergeSortToolStripMenuItem.Click += mergeSortToolStripMenuItem_Click;
+            mergeSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // pigeoholeToolStripMenuItem
             // 
             pigeoholeToolStripMenuItem.Name = "pigeoholeToolStripMenuItem";
             pigeoholeToolStripMenuItem.Size = new Size(196, 26);
             pigeoholeToolStripMenuItem.Text = "Pigeohole";
-            pigeoholeToolStripMenuItem.Click += pigeoholeToolStripMenuItem_Click;
+            pigeoholeToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // quickSortToolStripMenuItem
             // 
             quickSortToolStripMenuItem.Name = "quickSortToolStripMenuItem";
             quickSortToolStripMenuItem.Size = new Size(196, 26);
             quickSortToolStripMenuItem.Text = "Quick Sort";
-            quickSortToolStripMenuItem.Click += quickSortToolStripMenuItem_Click;
+            quickSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // radixSortToolStripMenuItem
             // 
             radixSortToolStripMenuItem.Name = "radixSortToolStripMenuItem";
             radixSortToolStripMenuItem.Size = new Size(196, 26);
             radixSortToolStripMenuItem.Text = "Radix Sort";
-            radixSortToolStripMenuItem.Click += radixSortToolStripMenuItem_Click;
+            radixSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // selectionSortToolStripMenuItem
             // 
             selectionSortToolStripMenuItem.Name = "selectionSortToolStripMenuItem";
             selectionSortToolStripMenuItem.Size = new Size(196, 26);
             selectionSortToolStripMenuItem.Text = "Selection Sort";
-            selectionSortToolStripMenuItem.Click += selectionSortToolStripMenuItem_Click;
+            selectionSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // shellSortToolStripMenuItem
             // 
             shellSortToolStripMenuItem.Name = "shellSortToolStripMenuItem";
             shellSortToolStripMenuItem.Size = new Size(196, 26);
             shellSortToolStripMenuItem.Text = "Shell Sort";
-            shellSortToolStripMenuItem.Click += shellSortToolStripMenuItem_Click;
+            shellSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // smoothSortToolStripMenuItem
             // 
             smoothSortToolStripMenuItem.Name = "smoothSortToolStripMenuItem";
             smoothSortToolStripMenuItem.Size = new Size(196, 26);
             smoothSortToolStripMenuItem.Text = "Smooth Sort";
-            smoothSortToolStripMenuItem.Click += smoothSortToolStripMenuItem_Click;
+            smoothSortToolStripMenuItem.Click += binaryTreeSortToolStripMenuItem_Click;
             // 
             // pnlLists
             // 
@@ -637,7 +719,7 @@
             // 
             // pnlQueues
             // 
-            pnlQueues.Controls.Add(pnlTree);
+            // pnlTree should be a top-level panel, not a child of pnlQueues
             pnlQueues.Controls.Add(lblQueue);
             pnlQueues.Controls.Add(gbxQueueCircularM);
             pnlQueues.Controls.Add(gbxCircularQLenght);
@@ -777,11 +859,13 @@
             pnlTree.Controls.Add(btnAdd);
             pnlTree.Controls.Add(label4);
             pnlTree.Controls.Add(txtNumberBinaryTree);
-            pnlTree.Location = new Point(0, 0);
+            // make pnlTree a top-level panel (align with other panels)
+            pnlTree.Location = new Point(0, 31);
             pnlTree.Name = "pnlTree";
             pnlTree.Size = new Size(1134, 498);
             pnlTree.TabIndex = 16;
             pnlTree.Paint += pnlTree_Paint;
+            pnlTree.Visible = false;
             // 
             // treeView
             // 
@@ -1299,8 +1383,10 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(224, 224, 224);
             ClientSize = new Size(1127, 527);
+            Controls.Add(pnlDictionaries);
             Controls.Add(pnlAlgorithmsOfSorting);
             Controls.Add(pnlGraph);
+            Controls.Add(pnlTree);
             Controls.Add(pnlQueues);
             Controls.Add(pnlStacks);
             Controls.Add(pnlLists);
@@ -1465,5 +1551,11 @@
         private ToolStripMenuItem shellSortToolStripMenuItem;
         private ToolStripMenuItem smoothSortToolStripMenuItem;
         private ToolStripMenuItem bucketSortToolStripMenuItem;
+        private Panel pnlDictionaries;
+        private TextBox txtDictKey;
+        private TextBox txtDictValue;
+        private Button btnDictAdd;
+        private Button btnDictRemove;
+        private ListBox lsbDictionaries;
     }
 }
